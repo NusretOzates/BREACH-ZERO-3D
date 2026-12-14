@@ -2,7 +2,7 @@
 
 A 3D reimagining of **BREACH ZERO**, combining 6-DoF orbital starfighter combat with third-person over-the-shoulder warship boarding action. Built with **Godot 4.8** (GDScript, **Forward+**, **Jolt Physics**) and custom **Blender** models & shaders.
 
-- **2D edition:** *(add your BREACH ZERO 2D GitHub / itch.io link here)*
+- **2D edition:** [BREACH-ZERO-2D](https://github.com/NusretOzates/BREACH-ZERO-2D) · [Play 2D online on itch.io](https://nusretozates.itch.io/breach-zero)
 
 > **Note:** Built as a desktop 3D project using Godot's Forward+ renderer (Vulkan). Run it locally from Godot 4.8 rather than in a web browser.
 
