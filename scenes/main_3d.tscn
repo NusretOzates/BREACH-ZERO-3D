@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://o8mhonld3n14"]
+
+[ext_resource type="Script" uid="uid://d4h88476i5txb" path="res://scripts/main_3d.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player_3d.tscn" id="2_player"]
+[ext_resource type="AudioStream" uid="uid://cv41b33yxy0od" path="res://assets/sfx/explosion.wav" id="3_expl"]
+[ext_resource type="AudioStream" uid="uid://4317iipmttty" path="res://assets/sfx/final_boss_alarm.wav" id="4_alarm"]
+[ext_resource type="Shader" uid="uid://cl8m5qb3os4ef" path="res://shaders/space_nebula_sky.gdshader" id="5_sky_shader"]
+[ext_resource type="Script" uid="uid://d3j0r02awqfmb" path="res://scripts/hud_overlay_3d.gd" id="6_hud_overlay"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nebula_sky"]
+shader = ExtResource("5_sky_shader")
+shader_parameter/sun_dir = Vector3(-0.26, 0.04, -0.96)
+shader_parameter/sector_nebula_tint = Color(0.03, 0.06, 0.14, 1)
+shader_parameter/sun_visibility = 1.0
+
+[sub_resource type="Sky" id="Sky_nebula"]
+sky_material = SubResource("ShaderMaterial_nebula_sky")
+
+[sub_resource type="Environment" id="Environment_space"]
+background_mode = 2
+sky = SubResource("Sky_nebula")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.85
+ambient_light_energy = 0.72
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.04
+tonemap_agx_white = 4.6
+tonemap_agx_contrast = 1.22
+ssao_enabled = true
+ssao_radius = 0.85
+ssao_intensity = 2.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.56
+glow_strength = 0.85
+glow_bloom = 0.09
+glow_hdr_threshold = 1.58
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.1, 0.88, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dash_fill"]
+bg_color = Color(0.95, 0.62, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(1, 0.24, 0.06, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Main3D" type="Node3D" unique_id=1260576584]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=598222993]
+environment = SubResource("Environment_space")
+
+[node name="SunKeyLight" type="DirectionalLight3D" parent="." unique_id=1836034411]
+transform = Transform3D(0.669131, -0.436835, 0.601204, 0, 0.809017, 0.587785, -0.743145, -0.393305, 0.541338, 60, 48, 42)
+light_color = Color(1, 0.96, 0.90, 1)
+light_energy = 2.45
+shadow_enabled = true
+shadow_bias = 0.018
+shadow_normal_bias = 0.85
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.45
+directional_shadow_max_distance = 260.0
+
+[node name="PlanetBounceLight" type="DirectionalLight3D" parent="." unique_id=1464751575]
+transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, -20, 40)
+light_color = Color(0.58, 0.68, 0.82, 1)
+light_energy = 0.36
+
+[node name="SpaceRimLight" type="DirectionalLight3D" parent="." unique_id=1982345102]
+transform = Transform3D(-0.819152, 0.242404, -0.519837, 0, 0.906308, 0.422618, 0.573576, 0.346189, -0.742404, -50, 32, -60)
+light_color = Color(0.84, 0.88, 0.96, 1)
+light_energy = 0.44
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1155562507]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 39.2)
+fov = 60.0
+near = 0.15
+far = 2600.0
+
+[node name="Player3D" parent="." unique_id=1572439716 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=883370855]
+process_mode = 3
+volume_db = -12.0
+bus = &"Music"
+
+[node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=303157509]
+stream = ExtResource("3_expl")
+volume_db = -6.0
+max_polyphony = 6
+bus = &"SFX"
+
+[node name="BossAlarmSFX" type="AudioStreamPlayer" parent="." unique_id=903999214]
+stream = ExtResource("4_alarm")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=724270634]
+layer = 10
+
+[node name="FlightOverlay" type="Control" parent="HUD" unique_id=247529023]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_hud_overlay")
+
+[node name="TopLeft" type="VBoxContainer" parent="HUD" unique_id=1203223974]
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 350.0
+offset_bottom = 178.0
+theme_override_constants/separation = 5
+
+[node name="TierLabel" type="Label" parent="HUD/TopLeft" unique_id=428075377]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "TIER 1 • DELTA INTERCEPTOR"
+
+[node name="HPLabel" type="Label" parent="HUD/TopLeft" unique_id=652582120]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "HP: 5 / 5"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/TopLeft" unique_id=330773711]
+custom_minimum_size = Vector2(260, 14)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="DashBar" type="ProgressBar" parent="HUD/TopLeft" unique_id=1931364176]
+custom_minimum_size = Vector2(260, 8)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_dash_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopLeft" unique_id=1263415558]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "SCORE  000000"
+
+[node name="TelemetryLabel" type="Label" parent="HUD/TopLeft" unique_id=1941828345]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "SPD  12 m/s   |   ALT  +0 m"
+
+[node name="ControlsHint" type="Label" parent="HUD" unique_id=1303700463]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -650.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.84, 0.92, 1, 0.96)
+theme_override_font_sizes/font_size = 12
+text = "MOUSE Steer + LMB Fire  •  WASD Thrust  •  E/SPACE Climb  •  Q/CTRL Dive  •  SHIFT Roll  •  ESC Pause"
+horizontal_alignment = 2
+
+[node name="BossPanel" type="PanelContainer" parent="HUD" unique_id=713437804]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 18.0
+offset_right = 240.0
+offset_bottom = 76.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/BossPanel" unique_id=638594704]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BossName" type="Label" parent="HUD/BossPanel/VBox" unique_id=125247312]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "APEX OVERLORD • SOVEREIGN DREADNOUGHT"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="HUD/BossPanel/VBox" unique_id=332207517]
+custom_minimum_size = Vector2(440, 16)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
+max_value = 240.0
+value = 240.0
+show_percentage = false
+
+[node name="BottomBar" type="PanelContainer" parent="HUD" unique_id=2005248250]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -54.0
+offset_right = 380.0
+offset_bottom = -12.0
+
+[node name="HBox" type="HBoxContainer" parent="HUD/BottomBar" unique_id=1768338585]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="T1Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=1842962]
+layout_mode = 2
+text = "[1] T1"
+
+[node name="T2Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=901797191]
+layout_mode = 2
+text = "[2] T2"
+
+[node name="T3Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=1185313057]
+layout_mode = 2
+text = "[3] T3"
+
+[node name="T4Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=808384018]
+layout_mode = 2
+text = "[4] T4"
+
+[node name="T5Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=1031935412]
+layout_mode = 2
+text = "[5] T5"
+
+[node name="T6Btn" type="Button" parent="HUD/BottomBar/HBox" unique_id=105637409]
+layout_mode = 2
+text = "[6] T6"
+
+[node name="CamBtn" type="Button" parent="HUD/BottomBar/HBox" unique_id=1948560469]
+layout_mode = 2
+text = "[C] 3D CHASE CAM"
+
+[node name="BossBtn" type="Button" parent="HUD/BottomBar/HBox" unique_id=253603403]
+layout_mode = 2
+text = "[B] SUMMON BOSS"
+
+[node name="GameOverPanel" type="PanelContainer" parent="HUD" unique_id=586995250]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -88.0
+offset_right = 180.0
+offset_bottom = 88.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GameOverPanel" unique_id=775377183]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/GameOverPanel/VBox" unique_id=1334880970]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.32, 0.22, 1)
+theme_override_font_sizes/font_size = 24
+text = "HULL BREACHED"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="HUD/GameOverPanel/VBox" unique_id=1406099252]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "FINAL SCORE: 000000"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="HUD/GameOverPanel/VBox" unique_id=224405311]
+layout_mode = 2
+text = "[R] RELAUNCH"

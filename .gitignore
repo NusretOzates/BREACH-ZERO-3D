@@ -1,0 +1,26 @@
+# Godot 4+ auto-generated cache & exports
+.godot/
+build/
+export_credentials.cfg
+*.translation
+
+# Mono / C# (if ever enabled)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Raw source media (keep .ogv used by Godot)
+assets/videos/*.mp4
+
+# Python / Blender temporary artifacts (keep blender_src/ .blend & .py sources)
+__pycache__/
+*.pyc
+*.pyo
+*.blend1
+*.blend2
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
